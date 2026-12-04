@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 
-namespace InnoVault.RenderHandles
+namespace AriaVault.RenderHandles
 {
     /// <summary>
     /// 帧中途切换到自有 RT 的作用域守卫：构造时绑定目标，<see cref="Dispose"/> 时还原原绑定并把主画面铺回<br/>

@@ -1,11 +1,11 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using Terraria;
 
-namespace InnoVault.PRT
+namespace AriaVault.PRT
 {
     /// <summary>
     /// 粒子本地集合

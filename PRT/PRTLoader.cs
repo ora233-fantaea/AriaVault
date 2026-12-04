@@ -1,4 +1,4 @@
-﻿using InnoVault.GameSystem;
+using AriaVault.GameSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -8,7 +8,7 @@ using System.Linq.Expressions;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace InnoVault.PRT
+namespace AriaVault.PRT
 {
     /// <summary>
     /// 粒子或者说尘埃实体的基类，简称为PRT实体，继承它用于实现一些高自定义化的特殊粒子效果

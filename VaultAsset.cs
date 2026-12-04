@@ -1,7 +1,7 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 
-namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 存储一些资源

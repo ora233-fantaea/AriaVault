@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace InnoVault.RenderHandles
+namespace AriaVault.RenderHandles
 {
     internal sealed class RenderHandleSystem : ModSystem
     {

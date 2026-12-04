@@ -5,7 +5,7 @@ using System.Reflection;
 using Terraria;
 using Terraria.Graphics.Effects;
 
-namespace InnoVault.RenderHandles
+namespace AriaVault.RenderHandles
 {
     /// <summary>
     /// 在系统中注册和管理渲染实例，提供自动管理的画布和 RT 对象，<br/>

@@ -1,14 +1,12 @@
-﻿using InnoVault.GameSystem;
-using InnoVault.VaultNetworks;
+using AriaVault.GameSystem;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 模组的主类
@@ -18,7 +16,7 @@ namespace InnoVault
         /// <summary>
         /// 实时获取整个模组的实例
         /// </summary>
-        public static VaultMod Instance => (VaultMod)ModLoader.GetMod("InnoVault");
+        public static VaultMod Instance => (VaultMod)ModLoader.GetMod("AriaVault");
         /// <summary>
         /// 所有继承了<see cref="IVaultLoader"/>接口的类的实例
         /// </summary>
@@ -84,7 +82,6 @@ namespace InnoVault
             Loaders.Clear();
             VaultLoad.UnLoadData();
             VaultLoad.UnLoadAsset();
-            TagCache.Clear();
             ModTypeSetCache?.Clear();
             ModTypeArrayCache?.Clear();
             ModTypeNameCache?.Clear();
@@ -99,28 +96,6 @@ namespace InnoVault
             }
             Instance.Logger.Error(msg);
             lastErrorByKey[key] = DateTime.UtcNow;
-        }
-
-        /// <inheritdoc/>
-        public override void HandlePacket(BinaryReader reader, int whoAmI) => VaultNetwork.HandlePacket(reader, this, whoAmI);
-
-        /// <summary>
-        /// 跨模组调用入口，给不引用 InnoVault 程序集的模组使用，例如
-        /// <c>ModLoader.TryGetMod("InnoVault", out Mod vault) &amp;&amp; vault.Call("InScenarioStage") is true</c><br/>
-        /// 第一个参数是消息名（不分大小写）。场景查询：<c>InScenarioStage</c>、<c>InMainWorld</c>、<c>StageKey</c>、<c>StageMod</c>、
-        /// <c>IsStageLoaded</c>（第二个参数是场景 Key）、<c>IsTraveling</c>、<c>HasScenario</c>（第二个参数是场景 Key）<br/>
-        /// 消息名不认识或参数不对时返回 <see langword="null"/>，并记一条日志
-        /// </summary>
-        public override object Call(params object[] args) {
-            if (args == null || args.Length == 0 || args[0] is not string message) {
-                LoggerError("Call.NoMessage", "[Call] The first argument must be the message name");
-                return null;
-            }
-            if (Scenarios.ScenarioCalls.TryHandle(message, args, out object result)) {
-                return result;
-            }
-            LoggerError($"Call.Unknown.{message}", $"[Call] Unknown message '{message}'");
-            return null;
         }
     }
 }

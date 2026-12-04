@@ -1,6 +1,6 @@
 using System;
 
-namespace InnoVault.RenderHandles
+namespace AriaVault.RenderHandles
 {
     /// <summary>
     /// 原版每帧调用两轮 <c>LegacyPlayerRenderer.DrawPlayers</c>，

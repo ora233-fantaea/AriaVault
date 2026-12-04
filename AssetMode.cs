@@ -1,10 +1,10 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
 using Terraria.Audio;
 using Terraria.Graphics.Shaders;
 
-namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 资源模式，将要加载什么样的资源

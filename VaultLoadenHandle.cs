@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using Terraria.ModLoader;
 
-namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 自动资源加载处理器的抽象基类

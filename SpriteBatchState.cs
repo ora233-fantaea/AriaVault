@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Runtime.CompilerServices;
 
-namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 一个 <see cref="SpriteBatch"/> 批次的完整 Begin 参数快照：排序模式、混合、采样、深度、光栅、着色器、矩阵
@@ -177,7 +177,7 @@ namespace InnoVault
                 return;
             }
             available = false;
-            VaultMod.LoggerError("SpriteBatchAccess", $"[InnoVault] SpriteBatch private member access unavailable, batch snapshot / Immediate restore disabled: {ex.GetType().Name}: {ex.Message}");
+            VaultMod.LoggerError("SpriteBatchAccess", $"[AriaVault] SpriteBatch private member access unavailable, batch snapshot / Immediate restore disabled: {ex.GetType().Name}: {ex.Message}");
         }
 
         [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "beginCalled")]

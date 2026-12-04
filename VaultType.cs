@@ -1,9 +1,9 @@
-﻿using InnoVault.GameSystem;
+using AriaVault.GameSystem;
 using System;
 using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 实现InnoVault的基本类型

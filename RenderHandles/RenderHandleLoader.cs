@@ -1,4 +1,4 @@
-﻿using InnoVault.GameSystem;
+using AriaVault.GameSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.RuntimeDetour;
@@ -10,7 +10,7 @@ using Terraria.Graphics;
 using Terraria.Graphics.Effects;
 using Terraria.Graphics.Renderers;
 
-namespace InnoVault.RenderHandles
+namespace AriaVault.RenderHandles
 {
     /// <summary>
     /// 所有关于渲染实例的钩子均挂载于此处，并提供拷屏、回写、RT 作用域等公共 helper
@@ -348,10 +348,6 @@ namespace InnoVault.RenderHandles
                 orig(self, camera, players);
                 return;
             }
-
-            //在交还给原版绘制前剔除半构造的玩家实例，防止 tML 的 ModPlayer 钩子枚举越界
-            //两处 DrawPlayers 钩子的挂载顺序不受保证，故各自过滤一次，保证无论链序如何原版拿到的都是安全集合
-            players = PlayerRebuildLoader.FilterReadyPlayers(players);
 
             EnsureScreenSwap();
             //轮次为 None 说明是未知调用方直接调了 DrawPlayers，此时不过滤，保持旧行为

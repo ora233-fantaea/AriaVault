@@ -1,4 +1,4 @@
-﻿namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 提供一个通用的资源加载、卸载途径

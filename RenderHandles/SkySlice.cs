@@ -4,7 +4,7 @@ using System;
 using Terraria;
 using Terraria.Graphics.Capture;
 
-namespace InnoVault.RenderHandles
+namespace AriaVault.RenderHandles
 {
     /// <summary>
     /// 天空阶段（<see cref="RenderHandle.DrawSky"/>）收到的一片深度切片<br/>

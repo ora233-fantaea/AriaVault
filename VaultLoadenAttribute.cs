@@ -1,11 +1,11 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using Terraria.Audio;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
-namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 标记静态字段、属性或类，以实现资源的自动化加载与管理

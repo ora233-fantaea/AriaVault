@@ -1,13 +1,13 @@
-﻿using InnoVault.GameSystem;
+using AriaVault.GameSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Linq.Expressions;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
-using static InnoVault.PRT.PRTLoader;
+using static AriaVault.PRT.PRTLoader;
 
-namespace InnoVault.PRT
+namespace AriaVault.PRT
 {
     /// <summary>
     /// 粒子基类，继承它用于实现各种高度自定义的粒子效果

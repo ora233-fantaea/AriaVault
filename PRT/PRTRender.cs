@@ -1,4 +1,4 @@
-using InnoVault.RenderHandles;
+using AriaVault.RenderHandles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 
-namespace InnoVault.PRT
+namespace AriaVault.PRT
 {
     /// <summary>
     /// PRT粒子的渲染器

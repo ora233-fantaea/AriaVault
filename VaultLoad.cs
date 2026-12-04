@@ -1,4 +1,4 @@
-﻿using InnoVault.GameSystem;
+using AriaVault.GameSystem;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
@@ -11,7 +11,7 @@ using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
-namespace InnoVault
+namespace AriaVault
 {
     /// <summary>
     /// 管理资源

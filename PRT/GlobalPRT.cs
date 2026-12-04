@@ -1,7 +1,7 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 
-namespace InnoVault.PRT
+namespace AriaVault.PRT
 {
     /// <summary>
     /// 一个全局的粒子类，继承它用于修改全局粒子效果

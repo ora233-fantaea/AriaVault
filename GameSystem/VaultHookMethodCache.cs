@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using Terraria.ModLoader.Core;
 
-namespace InnoVault.GameSystem
+namespace AriaVault.GameSystem
 {
     /// <summary>
     /// 为某个特定的钩子创建一个预先筛选过的、高性能的实例列表
