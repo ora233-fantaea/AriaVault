@@ -1,4 +1,31 @@
-﻿**InnoVault** is a lightweight **API** mod that provides simple code support for community developers.
+﻿# AriaVault
+
+AriaVault is a trimmed fork of InnoVault for tModLoader.
+
+## Prismatic sparks
+
+Use `AriaVault.PRT` and `Microsoft.Xna.Framework`. Spawn once on a client during gameplay. Configure the returned particle immediately and drop the reference before the pool reuses it.
+
+```csharp
+var spark = PRTLoader.NewParticle<PrismStreakPRT>(
+    position, velocity, new Color(255, 180, 80), 0.9f);
+spark.Lifetime = 30;
+spark.TailLength = 110f;
+spark.Split = 4f;
+spark.Drag = 0.94f;
+```
+
+- Use a nonzero color alpha for additive rendering. The star follows the velocity angle plus `Rotation`.
+- `TailLength` caps the wake in world pixels before scaling. It shortens as the particle slows. At rest only the star remains.
+- `Split` offsets the two color fringes in world pixels. Its default of zero skips both draws.
+- `RhythmPRT.BeatPulse(seconds, bpm, phaseBeats)` returns a cubic envelope. The peak is 1 on the beat and 0.125 half a beat later. The optional phase offset defaults to zero.
+- `DomainGlitchPRT` uses the same renderer for its 132 BPM perimeter stream and overload shards. Its existing `Variant` and `GlitchSpread` controls remain available.
+
+The bundled PrismStar and PrismTrail masks use the project's existing CathedralStarburst and CrimsonBloodSlashCone artwork. Both load from AriaVault's own assets.
+
+## Upstream InnoVault
+
+**InnoVault** is a lightweight **API** mod that provides simple code support for community developers.
 
 Currently, it includes basic library implementations for the [Particle System](https://innovault.wiki/en/content/prt/), [Tile Processor system](https://innovault.wiki/en/content/tile-processor/), [UI System](https://innovault.wiki/en/content/ui-handle/), [NBT Save or Load](https://innovault.wiki/en/persistence/save-content/), and more.
 

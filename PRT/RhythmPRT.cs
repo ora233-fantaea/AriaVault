@@ -47,13 +47,13 @@ namespace AriaVault.PRT
         /// <summary>
         /// Computes a [0, 1] beat envelope from <see cref="Main.GlobalTimeWrappedHourly"/> and <see cref="BPM"/>.
         /// </summary>
-        public float GetBeatPulse() {
-            float beatsPerSecond = BPM > 0f ? BPM / 60f : 2f;
-            float phase = (Main.GlobalTimeWrappedHourly * beatsPerSecond) % 1f;
-            if (phase < 0f) {
-                phase += 1f;
-            }
-            return MathF.Pow(1f - phase, 3f);
+        public float GetBeatPulse() => BeatPulse(Main.GlobalTimeWrappedHourly, BPM);
+
+        /// <summary>Sample the same cubic beat envelope from a caller-supplied clock in seconds.</summary>
+        public static float BeatPulse(float seconds, float bpm, float phaseBeats = 0f) {
+            float beats = seconds * (bpm > 0f ? bpm / 60f : 2f) + phaseBeats;
+            float remaining = 1f - (beats - MathF.Floor(beats));
+            return remaining * remaining * remaining;
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch) {

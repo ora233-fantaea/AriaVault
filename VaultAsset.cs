@@ -25,6 +25,8 @@ namespace AriaVault
         /// 一个近十字光纹理
         /// </summary>
         public static Asset<Texture2D> Light { get; set; }
+        /// <summary>尖端在左侧的棱光拖尾，沿局部 +X 向后展开。</summary>
+        public static Asset<Texture2D> PrismTrail { get; set; }
         /// <summary>
         /// 齿轮纹理
         /// </summary>

@@ -2,5 +2,5 @@ displayName = AriaVault
 author = HoCha113 (Forked & Trimmed by ora233-fantaea)
 homepage = https://github.com/ora233-fantaea/AriaVault
 buildIgnore = .git\*, .editorconfig, .gitignore, *.ps1
-version = 1.0.0
+version = 1.0.1
 includeSource = true

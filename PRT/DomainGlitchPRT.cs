@@ -11,7 +11,7 @@ namespace AriaVault.PRT
     /// </summary>
     public class DomainGlitchPRT : BasePRT
     {
-        public override string Texture => "AriaVault/Assets/Light";
+        public override string Texture => PrismStreakPRT.StarTexture;
 
         public override bool CanPool => true;
 
@@ -34,45 +34,33 @@ namespace AriaVault.PRT
             if (Lifetime < 0) {
                 Lifetime = 45;
             }
-            Origin = TexValue != null ? TexValue.Size() * 0.5f : Vector2.Zero;
-        }
-
-        public override void Reset() {
-            ai[0] = 0f;
-            ai[1] = 0f;
-            ai[2] = 0f;
+            Origin = TexValue.Size() * 0.5f;
             Opacity = 1f;
-            Rotation = 0f;
         }
 
+        // All per-instance fields, including ai, Time and Lifetime, are reset by BasePRT.
         public override void AI() {
+            float t = MathHelper.Clamp(LifetimeCompletion, 0f, 1f);
             if (Variant == 1) {
                 Velocity *= 0.94f;
                 Rotation += 0.14f;
+                Opacity = 1f - t * t;
             }
             else {
                 Velocity *= 0.98f;
                 Rotation += 0.04f;
+                Opacity = MathF.Min(1f, Time / 3f) * (1f - t * t);
             }
-            Opacity = 1f - LifetimeCompletion;
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch) {
-            if (TexValue == null) {
-                return false;
-            }
-
-            Vector2 drawPos = Position - Main.screenPosition;
             if (Variant == 1) {
-                float jitter = MathF.Sin(Main.GlobalTimeWrappedHourly * 48f + Position.X * 0.1f) * (GlitchSpread > 0f ? GlitchSpread : 5f);
-                Vector2 offset = new Vector2(jitter, -jitter * 0.4f);
-                float alpha = Opacity * 0.85f;
-                spriteBatch.Draw(TexValue, drawPos + offset, null, new Color(255, 50, 80, 0) * alpha, Rotation, Origin, Scale * 1.1f, SpriteEffects.None, 0f);
-                spriteBatch.Draw(TexValue, drawPos - offset, null, new Color(60, 210, 255, 0) * alpha, Rotation, Origin, Scale * 1.1f, SpriteEffects.None, 0f);
-                spriteBatch.Draw(TexValue, drawPos, null, Color * Opacity, Rotation, Origin, Scale, SpriteEffects.None, 0f);
+                PrismStreakPRT.DrawStreak(spriteBatch, this, 112f,
+                    GlitchSpread > 0f ? GlitchSpread : 5f, 1.25f);
             }
             else {
-                spriteBatch.Draw(TexValue, drawPos, null, Color * Opacity, Rotation, Origin, Scale, SpriteEffects.None, 0f);
+                float pulse = 1f + 0.38f * RhythmPRT.BeatPulse(Main.GlobalTimeWrappedHourly, 132f);
+                PrismStreakPRT.DrawStreak(spriteBatch, this, 56f, 0f, pulse);
             }
             return false;
         }
