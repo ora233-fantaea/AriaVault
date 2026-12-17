@@ -1,4 +1,12 @@
 Configs: {
+	SurfaceMaterialConfig: {
+		DisplayName: Sprite Materials
+		EnableSpriteMaterials: {
+			Label: Enable material lighting
+			Tooltip: Supported sprites respond to ambient light and rotation. Turn off to restore their original appearance immediately.
+		}
+	}
+
 	VaultClientConfig: {
 		DisplayName: Client Settings
 

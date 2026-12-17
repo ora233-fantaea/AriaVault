@@ -1,4 +1,12 @@
 Configs: {
+	SurfaceMaterialConfig: {
+		DisplayName: 精灵材质
+		EnableSpriteMaterials: {
+			Label: 启用材质光照
+			Tooltip: 让支持的精灵随环境和角度改变明暗与高光。关闭后立即恢复原绘制方式。
+		}
+	}
+
 	VaultClientConfig: {
 		DisplayName: 客户端设置
 
